@@ -44,8 +44,13 @@
       r.position = +r.position || 0;
       r.feed_version_id = +r.feed_version_id || 0;
       r.event_count = +r.event_count || 0;
-      r._users = (r.user_ids || "")
-        .split("|").filter(Boolean);
+      // user_ids chunked across user_ids_1..user_ids_10 (Google Sheets 50k/cell limit)
+      let _uidStr = r.user_ids || "";
+      for (let i = 1; i <= 10; i++) {
+        const c = r["user_ids_" + i];
+        if (c) _uidStr += (_uidStr ? "|" : "") + c;
+      }
+      r._users = _uidStr.split("|").filter(Boolean);
     });
     log.forEach((r) => {
       r.is_original = String(r.is_original).toLowerCase() === "true";
