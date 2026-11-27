@@ -1,6 +1,18 @@
 """
-Pinot broker client — Basic auth, single query entry point, returns a DataFrame.
-Host / user come from config file; password from env (PINOT_PASSWORD).
+Pinot query client — Basic auth, single query entry point, returns a DataFrame.
+Host / user / endpoint path come from config file; password from env (PINOT_PASSWORD).
+
+Config shape (config/pinot_config.json):
+    {
+      "broker_url": "http://46.62.191.123:9000",
+      "endpoint":   "/sql",
+      "user": "admin"
+    }
+
+Endpoint auto-detection if "endpoint" key missing:
+  - port 9000  → "/sql"        (Pinot Controller — reachable from public)
+  - port 8099  → "/query/sql"  (Pinot Broker — often internal only)
+  - anything else → "/sql"
 """
 from __future__ import annotations
 import json
@@ -30,20 +42,33 @@ def _load_config() -> dict:
     return json.loads(CONFIG_PATH.read_text())
 
 
+def _default_endpoint(broker_url: str) -> str:
+    """Pick the right path based on port — controller uses /sql, broker uses /query/sql."""
+    try:
+        port = urlparse(broker_url).port
+    except Exception:
+        port = None
+    if port == 8099:
+        return "/query/sql"
+    return "/sql"  # controller (9000) and anything else default to /sql
+
+
 def _sql_preview(sql: str) -> str:
-    """Single-line squash of a multi-line SQL, first ~200 chars, for log safety."""
+    """Single-line squash of a multi-line SQL, first ~220 chars, for log safety."""
     one = re.sub(r"\s+", " ", sql).strip()
     return (one[:220] + "...") if len(one) > 220 else one
 
 
 def run_query(sql: str, timeout_s: int = 60, retries: int = 2) -> pd.DataFrame:
-    """Run a Pinot SQL query via the broker. Returns a tidy DataFrame.
+    """Run a Pinot SQL query. Returns a tidy DataFrame.
 
     Raises RuntimeError with the server's own exception text on failure.
     """
     cfg = _load_config()
-    url = f"{cfg['broker_url'].rstrip('/')}/query/sql"
-    host = urlparse(cfg["broker_url"]).netloc or cfg["broker_url"]
+    base = cfg["broker_url"].rstrip("/")
+    endpoint = cfg.get("endpoint") or _default_endpoint(base)
+    url = base + endpoint
+    host = urlparse(base).netloc or base
     password = os.environ.get("PINOT_PASSWORD", "")
     if not password:
         raise RuntimeError("PINOT_PASSWORD env var not set")
@@ -52,14 +77,14 @@ def run_query(sql: str, timeout_s: int = 60, retries: int = 2) -> pd.DataFrame:
     headers = {"Content-Type": "application/json"}
     auth = (cfg["user"], password)
 
-    _log(f"broker={host} user={cfg['user']} timeout={timeout_s}s retries={retries}")
+    _log(f"url={url} user={cfg['user']} timeout={timeout_s}s retries={retries}")
     _log(f"SQL: {_sql_preview(sql)}")
 
     last_err: Exception | None = None
     for attempt in range(retries + 1):
         t0 = time.time()
         try:
-            _log(f"attempt {attempt+1}/{retries+1}: POST /query/sql ...")
+            _log(f"attempt {attempt+1}/{retries+1}: POST {endpoint} ...")
             r = requests.post(
                 url, json=payload, headers=headers, auth=auth, timeout=timeout_s
             )
