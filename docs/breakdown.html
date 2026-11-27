@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakdown — Headline Experiment · Amar Ujala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/editorial.css">
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mast-row">
+      <div>
+        <div class="kicker">Amar Ujala · Reader Revenue · Editorial Lab</div>
+        <h1>Breakdown</h1>
+        <p class="lede">Slice the experiment by date, hour, feed position, or version. Unique-user counts are computed honestly at every slice — never a sum of sub-slices.</p>
+      </div>
+      <nav class="mast-nav">
+        <a href="index.html">Overall</a>
+        <a href="breakdown.html" class="active">Breakdown</a>
+        <a href="logic.html">Method</a>
+        <a href="form.html">Run new</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div id="sampleBanner" class="step-callout" style="display:none; margin-bottom: 24px;">
+    <b>Preview mode.</b> Sample data. Add <code>docs/js/config.js</code> to go live.
+  </div>
+
+  <div class="toolbar">
+    <label for="storyFilter">Experiment</label>
+    <select id="storyFilter"></select>
+    <span class="spacer"></span>
+    <span class="status">Pick up to 3 dimensions below</span>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Group by</h2>
+      <span class="note">Order matters for the chart — last-selected is the inner (x axis) category.</span>
+    </div>
+    <div id="dimPills" class="dim-pills"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Pivoted view</h2>
+      <div class="actions">
+        <button data-view="chart" class="active">Charts + table</button>
+        <button data-view="table">Table only</button>
+        <button id="downloadCsv" class="ghost">Export CSV</button>
+        <button id="downloadPng" class="ghost">Download PNG</button>
+      </div>
+    </div>
+
+    <div id="chartCardWrap" class="chart-card" style="margin-bottom: 24px;">
+      <h3>Feed CTR by the chosen slice</h3>
+      <div class="sub">Grouped bars when 2+ dimensions are selected; outer dims become the series.</div>
+      <div class="chart-wrap tall"><canvas id="pivotChart"></canvas></div>
+    </div>
+
+    <div id="pivotWrap"></div>
+  </section>
+
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <b>Unique users</b> are computed by union of user_id sets per slice.<br>
+        Collapsing dimensions never over-counts — it merges sets.
+      </div>
+      <div><a href="logic.html">Method note →</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="js/config.example.js"></script>
+<script>try { new URL("js/config.js", location.href); document.write('<script src="js/config.js"><\/script>'); } catch (e) {}</script>
+<script src="js/data.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/breakdown.js"></script>
+</body>
+</html>

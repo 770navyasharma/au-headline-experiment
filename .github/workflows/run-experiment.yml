@@ -1,0 +1,55 @@
+name: Run headline experiment pull
+
+on:
+  workflow_dispatch:
+    inputs:
+      config_json:
+        description: >
+          Paste the JSON config from form.html (one experiment,
+          one or more windows). See scripts/run_experiment.py docstring.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install deps
+        run: pip install -r scripts/requirements.txt
+
+      - name: Write pinot_config.json
+        run: |
+          mkdir -p config
+          cat > config/pinot_config.json <<'CFG'
+          ${{ vars.PINOT_CONFIG_JSON }}
+          CFG
+          echo "--- pinot_config.json contents ---"
+          cat config/pinot_config.json
+          echo "----------------------------------"
+
+      - name: Write config input to file
+        run: |
+          cat > /tmp/config.json <<'CFG'
+          ${{ inputs.config_json }}
+          CFG
+          python -c "import json; c=json.load(open('/tmp/config.json')); print('config keys:', list(c.keys())); print('windows:', len(c.get('windows',[])))"
+
+      - name: Run experiment pull
+        env:
+          PINOT_PASSWORD: ${{ secrets.PINOT_PASSWORD }}
+          GSHEETS_SA_JSON: ${{ secrets.GSHEETS_SA_JSON }}
+          SPIDERJS_TOKEN: ${{ secrets.SPIDERJS_TOKEN }}
+          PYTHONUNBUFFERED: "1"
+        run: python -u scripts/run_experiment.py /tmp/config.json

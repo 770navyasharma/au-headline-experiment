@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run experiment — Headline Experiment · Amar Ujala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/editorial.css">
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mast-row">
+      <div>
+        <div class="kicker">Amar Ujala · Reader Revenue · Editorial Lab</div>
+        <h1>Run a new pull</h1>
+        <p class="lede">Fill in the story and the windows you ran each headline. We'll build the JSON; you paste it into GitHub Actions to fetch and refresh.</p>
+      </div>
+      <nav class="mast-nav">
+        <a href="index.html">Overall</a>
+        <a href="breakdown.html">Breakdown</a>
+        <a href="logic.html">Method</a>
+        <a href="form.html" class="active">Run new</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="form-card">
+    <h2>Experiment basics</h2>
+    <div class="sub">One form submission = one story. Multiple windows (one per headline you showed) go below.</div>
+
+    <div class="form-grid">
+      <div class="field" style="grid-column: 1 / -1">
+        <label>Story URL (paste full premium story URL)</label>
+        <input type="text" id="storyUrl" placeholder="https://www.amarujala.com/world/some-headline-hindi-2026-09-30">
+        <div class="hint">Story ID automatically resolve ho jayegi run pe spiderjsapi se. URL ke end me <code>-YYYY-MM-DD</code> hona chahiye (AU URLs me by default hota hai).</div>
+      </div>
+      <div class="field">
+        <label>Experiment ID</label>
+        <input type="text" id="expId" placeholder="E001" value="E001">
+        <div class="hint">Short code. Same ID re-run karne pe purane rows overwrite.</div>
+      </div>
+      <div class="field">
+        <label>GitHub repo slug (Actions link ke liye)</label>
+        <input type="text" id="repoSlug" value="770navyasharma/au-headline-experiment">
+      </div>
+    </div>
+    <div class="step-callout" style="margin-top: 14px;">
+      <b>Sheet pre-configured:</b> <code>1y-MJyp2G4RrikVzVq9P1lq6fYbVf_KhOKIAqLRniYls</code> — baar baar paste karne ki zarurat nahi.
+    </div>
+  </div>
+
+  <div class="form-card">
+    <h2>Windows — one row per headline you showed</h2>
+    <div class="sub">Mark the editor-set headline as ORIGINAL (baseline). Add one row per variant you ran, each with its exact start/end in IST.</div>
+
+    <div id="variantsHost"></div>
+
+    <div style="display:flex; gap:12px; margin-top: 16px;">
+      <button class="btn-secondary" id="addVariant" type="button">+ Add variant window</button>
+      <button class="btn-secondary" id="regen" type="button">Regenerate JSON</button>
+    </div>
+
+    <div class="step-callout">
+      <b>Heads up:</b> the runner refuses to pull if the story is not flagged premium in the stories table.
+      This is intentional — this dashboard only measures premium-story headline tests.
+    </div>
+  </div>
+
+  <div class="form-card">
+    <h2>Generated JSON</h2>
+    <div class="sub">Copy this, open the Actions page, click "Run workflow", paste it in.</div>
+    <pre class="json-out" id="jsonBox">—</pre>
+    <div style="display:flex; gap:12px; margin-top: 16px; flex-wrap: wrap; align-items: center;">
+      <button class="btn-primary" id="copyBtn" type="button">Copy JSON</button>
+      <a class="btn-secondary" id="actionsLink" href="#" target="_blank" rel="noopener">→ Open Actions</a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <div class="row">
+      <div><a href="index.html">← Back to the dashboard</a></div>
+      <div>Secrets are set in the repo (PINOT_PASSWORD, GSHEETS_SA_JSON). You never paste them here.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/form.js"></script>
+</body>
+</html>

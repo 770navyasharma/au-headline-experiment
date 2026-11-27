@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+config/pinot_config.json
+docs/js/config.js
+.DS_Store
+*.log

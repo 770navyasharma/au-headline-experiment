@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method — Headline Experiment · Amar Ujala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/editorial.css">
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mast-row">
+      <div>
+        <div class="kicker">Amar Ujala · Reader Revenue · Editorial Lab</div>
+        <h1>How to read this dashboard</h1>
+        <p class="lede">A plain-English note on what the numbers mean, where they come from, and what they will and will not tell you.</p>
+      </div>
+      <nav class="mast-nav">
+        <a href="index.html">Overall</a>
+        <a href="breakdown.html">Breakdown</a>
+        <a href="logic.html" class="active">Method</a>
+        <a href="form.html">Run new</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="method">
+
+    <p class="first-letter">The newsroom chooses a headline. We ask a simple question: if we had shown a different one at the same slot, same hour, same day — would more readers have opened the story? To find out honestly, we run one or two alternative headlines on the home feed for a fixed window, then compare what happened in that window against the editor's original.</p>
+
+    <h2>What we measure</h2>
+    <p>Four counts come out of the app for every hour the story was live on the home feed:</p>
+    <ul>
+      <li><b>Feed impressions</b> — the story's card appeared on a reader's screen.</li>
+      <li><b>Feed clicks</b> — a reader tapped that card.</li>
+      <li><b>Paywall views</b> — after tapping, the reader reached the paywall screen.</li>
+      <li><b>Paywall clicks</b> — the reader engaged with the paywall (tap-through to plan page).</li>
+    </ul>
+
+    <p>From these we derive two rates editors care about:</p>
+    <ul>
+      <li><b>Feed CTR</b> — clicks ÷ impressions. The headline's pulling power at the slot.</li>
+      <li><b>Impression → paywall view</b> — what fraction of readers who saw the card eventually hit the paywall. A cleaner signal of intent.</li>
+    </ul>
+
+    <h2>Why two numbers for each — "events" and "reach"</h2>
+    <p>Each row shows both the total count and the number of unique readers. The gap tells you something. If 10,000 feed impressions came from only 2,000 unique readers, this story was shown a lot, repeatedly, to a small group. A CTR computed on impressions can mislead; reach keeps you honest.</p>
+
+    <h2>What the dashboard will not tell you</h2>
+    <p>We're observing readers as they arrived, not randomising them. A variant that ran from 8am–11am will see the morning-commuter reader, which is a different person than the late-night reader. We trust the comparison when the windows are close in time and the story is the same; we grow cautious when windows are far apart or when the story was fresh in one window and stale in another.</p>
+
+    <p>We also only measure the home feed (feedId <code>1838</code>), only on premium stories. The runner refuses to even fetch data for a story that is not flagged premium — this is by design.</p>
+
+    <h2>The one tricky thing: unique users across slices</h2>
+    <p>If 100 unique users clicked at position 5 and another 100 at position 13, the number of unique users across both is <em>not</em> 200 — some people saw both. The dashboard stores the full list of reader IDs at the finest slice and merges them as sets whenever you ask for a combined view, so the unique count is always the real one.</p>
+
+    <h2>How to challenge a result</h2>
+    <p>Three questions to ask every row before believing it:</p>
+    <ul>
+      <li>Did the variant and the original run at similar times of day? (If not, open the Breakdown tab and compare hour-by-hour.)</li>
+      <li>Did they share the same feed positions? (Filter by position.)</li>
+      <li>Did they ride the same feed version? (The 85%-traffic version and the 15%-traffic ones behave differently.)</li>
+    </ul>
+
+    <p>When all three line up and the difference is large and in one direction, trust it. When they don't, treat the overall number as suggestive, open the breakdown, and look.</p>
+
+  </article>
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <div class="row">
+      <div><a href="index.html">← Back to the dashboard</a></div>
+      <div>Built on CDP events via Apache Pinot · refreshed on-demand by the Reader Revenue team.</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

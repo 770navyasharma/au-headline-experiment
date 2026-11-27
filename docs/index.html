@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headline Experiment — Amar Ujala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/editorial.css">
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mast-row">
+      <div>
+        <div class="kicker">Amar Ujala · Reader Revenue · Editorial Lab</div>
+        <h1>Headline Experiment Review</h1>
+        <p class="lede">What the alternative headlines on the app home feed actually did — compared, honestly, against the editor-set original.</p>
+      </div>
+      <nav class="mast-nav">
+        <a href="index.html" class="active">Overall</a>
+        <a href="breakdown.html">Breakdown</a>
+        <a href="logic.html">Method</a>
+        <a href="form.html">Run new</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div id="sampleBanner" class="step-callout" style="display:none; margin-bottom: 24px;">
+    <b>Preview mode.</b> You're looking at sample data so the page isn't empty.
+    To wire up live data: paste your Google Sheet's published-CSV URLs into
+    <code>js/config.example.js</code> and rename it to <code>config.js</code>.
+  </div>
+
+  <div class="toolbar">
+    <label for="storyFilter">Experiment</label>
+    <select id="storyFilter"></select>
+    <span class="spacer"></span>
+    <span class="status">Dates: <span id="dateRange">—</span></span>
+  </div>
+
+  <!-- KPI row -->
+  <div id="kpis" class="kpi-row"></div>
+
+  <!-- Variant comparison -->
+  <section class="section">
+    <div class="section-head">
+      <h2>How each variant performed</h2>
+      <span class="note">Reach = unique users. Δ shown vs ORIGINAL.</span>
+    </div>
+    <div id="variantTableWrap"></div>
+  </section>
+
+  <!-- Charts -->
+  <section class="section" id="chartsSection">
+    <div class="section-head">
+      <h2>At a glance</h2>
+      <div class="actions">
+        <button data-view="chart" class="active">Charts</button>
+        <button data-view="table">Table</button>
+        <button id="downloadCsv" class="ghost">Export CSV</button>
+        <button id="downloadPng" class="ghost">Download PNGs</button>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>Feed CTR by variant</h3>
+        <div class="sub">Clicks ÷ impressions at the feed slot.</div>
+        <div class="chart-wrap"><canvas id="chartCtr"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Impression → paywall view</h3>
+        <div class="sub">Of users who saw this story in the feed, what fraction reached the paywall.</div>
+        <div class="chart-wrap"><canvas id="chartPV"></canvas></div>
+      </div>
+    </div>
+
+    <div class="chart-card" style="margin-top: 28px;">
+      <h3>Hourly Feed CTR across the experiment window</h3>
+      <div class="sub">Shows when each variant was live and how CTR moved.</div>
+      <div class="chart-wrap tall"><canvas id="chartHourly"></canvas></div>
+    </div>
+  </section>
+
+  <div id="chartsTableView" style="display:none; margin-top: -24px;"></div>
+
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <b>Headline Experiment Review</b> · built for the AU editorial team.<br>
+        Data via CDP (Apache Pinot) · home feed (feedId 1838) · premium stories only.
+      </div>
+      <div>
+        Questions on method? → <a href="logic.html">Read the method note</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="js/config.example.js"></script>
+<script>try { new URL("js/config.js", location.href); document.write('<script src="js/config.js"><\/script>'); } catch (e) {}</script>
+<script src="js/data.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/overall.js"></script>
+</body>
+</html>
